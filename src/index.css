@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ *
+ * Two grounds, one instrument.
+ *
+ * Dark is the ledger at night: warm near-black, brass. Light is the
+ * same document printed — warm laid paper, the accent dropped to a
+ * gold ink dark enough to hold its own at 4.6:1 on cream. The light
+ * palette is not an inversion; every value was picked against paper.
+ *
+ * Mode is carried by data-mode on the root element, set by the tool's
+ * own toggle, so the page never disagrees with its own control.
+ * ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    color-scheme: dark;
+
+    --c-ground: #0a0908;
+    --c-panel: #121110;
+    --c-rule: #22201d;
+    --c-rule-hi: #3a3630;
+    --c-ink: #f2f0eb;
+    --c-dim: #b8b2a8;
+    --c-faint: #9a9389;
+    --c-accent: #cfa349;
+
+    --c-thumb: #f0ede8;
+    --c-thumb-hover: #ffffff;
+    --c-track: #2a2724;
+
+    --c-seg-cvr: #615b52;
+    --c-seg-aov: #3c3833;
+    --c-hatch-line: #f0ede8;
+    --c-hatch-base: #46423b;
+
+    /* Light-on-dark blooms and dark-on-light thins, so every figure step
+       carries more stem on paper than it does at night. */
+    --fig-w-hero: 300;
+    --fig-w-lg: 350;
+    --fig-w-md: 400;
+    --fig-w-sm: 500;
+  }
+
+  :root[data-mode="light"] {
+    color-scheme: light;
+
+    --c-ground: #f4f1e9;
+    --c-panel: #e8e3d7;
+    --c-rule: #ded8c9;
+    --c-rule-hi: #b7af9e;
+    --c-ink: #1a1813;
+    --c-dim: #4a443a;
+    --c-faint: #5e574c;
+    --c-accent: #866312;
+
+    --c-thumb: #1a1813;
+    --c-thumb-hover: #000000;
+    --c-track: #d3ccbb;
+
+    --c-seg-cvr: #8f8877;
+    --c-seg-aov: #c4bcaa;
+    --c-hatch-line: #1a1813;
+    --c-hatch-base: #b5ac98;
+
+    --fig-w-hero: 340;
+    --fig-w-lg: 390;
+    --fig-w-md: 430;
+    --fig-w-sm: 530;
+  }
+
+  html {
+    background: var(--c-ground);
+  }
+
+  body {
+    background: var(--c-ground);
+    color: var(--c-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+  }
+
+  /* Carries the whole page across a mode change in one soft move rather
+     than snapping every rule and figure at once. */
+  body,
+  body * {
+    transition-property: background-color, border-color, color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: linear;
+  }
+
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-ground);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--c-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Figures: the same grotesque as the body copy, set lighter and tighter
+     as it grows. IBM Plex Sans draws every digit on a 600-unit advance, so
+     the columns stay locked while a slider is dragged. */
+  .fig {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .fig-hero {
+    font-variation-settings: "wght" var(--fig-w-hero);
+    letter-spacing: -0.03em;
+  }
+  .fig-lg {
+    font-variation-settings: "wght" var(--fig-w-lg);
+    letter-spacing: -0.02em;
+  }
+  .fig-md {
+    font-variation-settings: "wght" var(--fig-w-md);
+    letter-spacing: -0.015em;
+  }
+  .fig-sm {
+    font-variation-settings: "wght" var(--fig-w-sm);
+    letter-spacing: -0.01em;
+  }
+
+  .micro {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.25;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  /* --- Sliders -------------------------------------------------------
+     A 2px rule for a track and a flat marker for a thumb: a measuring
+     instrument, not a media player. Fill is drawn as a gradient so the
+     accent reaches exactly to the marker. */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+    cursor: ew-resize;
+    height: 26px;
+    display: block;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 2px;
+    border-radius: 0;
+    background: var(--track);
+  }
+  .slider::-moz-range-track {
+    height: 2px;
+    border-radius: 0;
+    background: var(--track);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 22px;
+    margin-top: -10px;
+    border-radius: 1px;
+    background: var(--c-thumb);
+    border: none;
+    box-shadow: 0 0 0 4px var(--c-ground);
+    transition: background 120ms linear;
+  }
+  .slider::-moz-range-thumb {
+    width: 13px;
+    height: 22px;
+    border-radius: 1px;
+    background: var(--c-thumb);
+    border: none;
+    box-shadow: 0 0 0 4px var(--c-ground);
+  }
+  .slider:hover::-webkit-slider-thumb,
+  .slider:active::-webkit-slider-thumb {
+    background: var(--c-thumb-hover);
+  }
+  .slider:hover::-moz-range-thumb,
+  .slider:active::-moz-range-thumb {
+    background: var(--c-thumb-hover);
+  }
+  .slider:focus-visible {
+    outline: none;
+  }
+  .slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--c-ground), 0 0 0 6px var(--c-accent);
+  }
+  .slider:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px var(--c-ground), 0 0 0 6px var(--c-accent);
+  }
+
+  /* The compounding share of the gain — the one figure that is neither
+     conversion nor AOV — is hatched so it reads as its own thing. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--c-hatch-line) 0 1.5px,
+      transparent 1.5px 5px
+    );
+    background-color: var(--c-hatch-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
