@@ -21,6 +21,7 @@ const html = `<!doctype html>
 <title>Revenue Lift Model</title>
 <meta name="description" content="Size the annual revenue an underperforming landing page is leaving on the table.">
 <meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230A0908%27/%3E%3Cg fill=%27%23CFA349%27%3E%3Crect x=%276%27 y=%2719%27 width=%275%27 height=%278%27/%3E%3Crect x=%2713.5%27 y=%2714%27 width=%275%27 height=%2713%27/%3E%3Crect x=%2721%27 y=%277%27 width=%275%27 height=%2720%27/%3E%3C/g%3E%3C/svg%3E">
 <style>
 ${fonts}${css}
 </style>
